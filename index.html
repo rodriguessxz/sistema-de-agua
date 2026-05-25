@@ -1,0 +1,489 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Sistema Inteligente de Controle de Consumo de Água</title>
+    <meta
+      name="description"
+      content="Sistema inteligente para monitoramento do consumo de água em tempo real, detecção de vazamentos, alertas e relatórios."
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <div class="bg-blur blur-1"></div>
+    <div class="bg-blur blur-2"></div>
+    <div class="bg-grid"></div>
+
+    <div class="app">
+      <aside class="sidebar">
+        <div class="brand">
+          <div class="brand-icon">ÁG</div>
+          <div>
+            <h2>WaterControl</h2>
+            <p>Monitoramento Inteligente</p>
+          </div>
+        </div>
+
+        <div class="sidebar-status">
+          <span class="status-dot"></span>
+          <span>Sistema em operação contínua</span>
+        </div>
+
+        <nav class="menu">
+          <button class="nav-btn active" data-section="dashboard">Dashboard</button>
+          <button class="nav-btn" data-section="alertas">Alertas</button>
+          <button class="nav-btn" data-section="historico">Histórico</button>
+          <button class="nav-btn" data-section="relatorios">Relatórios</button>
+          <button class="nav-btn" data-section="configuracoes">Configurações</button>
+          <button class="nav-btn" data-section="admin">Admin/Técnico</button>
+          <button class="nav-btn" data-section="equipe">Equipe</button>
+        </nav>
+
+        <div class="sidebar-card">
+          <p class="mini-label">Visão geral</p>
+          <h3>Controle, análise e prevenção</h3>
+          <p>
+            Plataforma para acompanhamento do consumo de água, identificação de
+            anomalias, emissão de alertas e suporte à tomada de decisão.
+          </p>
+        </div>
+      </aside>
+
+      <main class="content">
+        <header class="topbar">
+          <div>
+            <span class="tag">Monitoramento hídrico em tempo real</span>
+            <h1>Sistema Inteligente de Controle de Consumo de Água</h1>
+            <p class="subtitle">
+              Interface para visualização do consumo, detecção de vazamentos,
+              emissão de alertas, análise histórica e acompanhamento técnico.
+            </p>
+          </div>
+
+          <div class="topbar-actions">
+            <button id="themeToggle" class="btn btn-ghost">Alternar tema</button>
+            <button id="simulateBtn" class="btn btn-primary">Simular leitura</button>
+          </div>
+        </header>
+
+        <section id="dashboard" class="page active">
+          <div class="hero-grid">
+            <div class="hero-card card">
+              <span class="badge">Sistema Embarcado</span>
+              <h2>Gestão de consumo, alertas e acompanhamento em uma única interface</h2>
+              <p>
+                Painel principal para visualização em tempo real da vazão,
+                consumo acumulado, limites configurados e estado atual do sistema.
+              </p>
+
+              <div class="hero-actions">
+                <button class="btn btn-primary quick-action" data-state="normal">
+                  Consumo normal
+                </button>
+                <button class="btn btn-secondary quick-action" data-state="excess">
+                  Consumo elevado
+                </button>
+                <button class="btn btn-danger quick-action" data-state="leak">
+                  Vazamento
+                </button>
+              </div>
+
+              <div class="hero-mini-stats">
+                <div>
+                  <span>Disponibilidade</span>
+                  <strong>24/7</strong>
+                </div>
+                <div>
+                  <span>Resposta</span>
+                  <strong>Tempo real</strong>
+                </div>
+                <div>
+                  <span>Foco</span>
+                  <strong>Eficiência hídrica</strong>
+                </div>
+              </div>
+            </div>
+
+            <div class="status-card card">
+              <div class="status-head">
+                <span>Status do sistema</span>
+                <span id="systemStateTag" class="pill info">CONSUMO_NORMAL</span>
+              </div>
+
+              <div class="big-number">
+                <strong id="currentFlow">12.4</strong>
+                <span>L/min</span>
+              </div>
+
+              <div class="status-grid">
+                <div class="mini-box">
+                  <label>Consumo diário</label>
+                  <strong id="dailyVolume">248 L</strong>
+                </div>
+                <div class="mini-box">
+                  <label>Limite configurado</label>
+                  <strong id="dailyLimit">400 L</strong>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="stats-grid">
+            <div class="card stat-card">
+              <span>Perfil de uso</span>
+              <strong>Usuário</strong>
+              <small>Consulta consumo, recebe alertas e acompanha relatórios</small>
+            </div>
+            <div class="card stat-card">
+              <span>Gestão técnica</span>
+              <strong>Administrador/Técnico</strong>
+              <small>Calibração, manutenção e verificação operacional</small>
+            </div>
+            <div class="card stat-card">
+              <span>Disponibilidade</span>
+              <strong>Tempo real</strong>
+              <small>Operação contínua e resposta imediata</small>
+            </div>
+            <div class="card stat-card">
+              <span>Confiabilidade</span>
+              <strong>Alta precisão</strong>
+              <small>Suporte à detecção de consumo anômalo e vazamentos</small>
+            </div>
+          </div>
+
+          <div class="panel-grid">
+            <div class="card panel large">
+              <div class="panel-head">
+                <div>
+                  <p class="mini-label">Consumo</p>
+                  <h3>Curva simulada de uso nas últimas 24 horas</h3>
+                </div>
+                <span class="pill success">Tempo real</span>
+              </div>
+              <canvas id="consumptionChart" height="240"></canvas>
+            </div>
+
+            <div class="card panel">
+              <div class="panel-head">
+                <div>
+                  <p class="mini-label">Telemetria</p>
+                  <h3>Leitura enviada pelo dispositivo</h3>
+                </div>
+              </div>
+              <pre id="telemetryPayload" class="code-block"></pre>
+            </div>
+          </div>
+
+          <div class="panel-grid">
+            <div class="card panel">
+              <div class="panel-head">
+                <div>
+                  <p class="mini-label">Arquitetura</p>
+                  <h3>Camadas do sistema</h3>
+                </div>
+              </div>
+
+              <div class="layers">
+                <div class="layer-item">
+                  <span>1</span>
+                  <div>
+                    <strong>Aquisição</strong>
+                    <p>Coleta de dados por sensores instalados na rede hidráulica.</p>
+                  </div>
+                </div>
+                <div class="layer-item">
+                  <span>2</span>
+                  <div>
+                    <strong>Processamento</strong>
+                    <p>Análise das leituras e identificação de anomalias.</p>
+                  </div>
+                </div>
+                <div class="layer-item">
+                  <span>3</span>
+                  <div>
+                    <strong>Armazenamento</strong>
+                    <p>Persistência dos registros para histórico e relatórios.</p>
+                  </div>
+                </div>
+                <div class="layer-item">
+                  <span>4</span>
+                  <div>
+                    <strong>Aplicação</strong>
+                    <p>Interface Web/App para acompanhamento, alertas e configurações.</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="card panel">
+              <div class="panel-head">
+                <div>
+                  <p class="mini-label">Funcionamento</p>
+                  <h3>Características da solução</h3>
+                </div>
+              </div>
+
+              <div class="scope-note">
+                <p>
+                  A solução prioriza monitoramento contínuo, análise inteligente,
+                  alertas imediatos e apoio à tomada de decisão.
+                </p>
+                <p class="highlight-warning">
+                  O foco está no acompanhamento e análise do consumo, sem atuação
+                  mecânica sobre a rede hidráulica.
+                </p>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section id="alertas" class="page">
+          <div class="section-head">
+            <div>
+              <span class="tag">Central de alertas</span>
+              <h2>Eventos e notificações do sistema</h2>
+            </div>
+            <button id="clearAlerts" class="btn btn-ghost">Limpar alertas</button>
+          </div>
+
+          <div class="stats-grid alerts-summary-grid">
+            <div class="card stat-card">
+              <span>Alertas hoje</span>
+              <strong id="alertsToday">07</strong>
+              <small>Ocorrências monitoradas no período</small>
+            </div>
+            <div class="card stat-card">
+              <span>Último incidente</span>
+              <strong id="lastIncident">Consumo elevado</strong>
+              <small>Evento mais recente identificado pelo sistema</small>
+            </div>
+            <div class="card stat-card">
+              <span>Canal de entrega</span>
+              <strong>Web / App</strong>
+              <small>Notificações apresentadas ao usuário</small>
+            </div>
+          </div>
+
+          <div id="alertList" class="alert-list"></div>
+        </section>
+
+        <section id="historico" class="page">
+          <div class="section-head">
+            <div>
+              <span class="tag">Histórico</span>
+              <h2>Registro de consumo</h2>
+            </div>
+          </div>
+
+          <div class="card panel">
+            <div class="panel-head">
+              <div>
+                <p class="mini-label">Registros salvos</p>
+                <h3>Consulta histórica do consumo</h3>
+              </div>
+            </div>
+
+            <div class="table-wrap">
+              <table>
+                <thead>
+                  <tr>
+                    <th>Período</th>
+                    <th>Consumo</th>
+                    <th>Pico</th>
+                    <th>Status</th>
+                  </tr>
+                </thead>
+                <tbody id="historyTableBody"></tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+
+        <section id="relatorios" class="page">
+          <div class="section-head">
+            <div>
+              <span class="tag">Relatórios</span>
+              <h2>Análise e acompanhamento</h2>
+            </div>
+            <button id="generateReportBtn" class="btn btn-primary">
+              Gerar relatório
+            </button>
+          </div>
+
+          <div class="report-grid">
+            <div class="card report-card">
+              <span>Relatório diário</span>
+              <strong>Resumo de consumo</strong>
+              <p>Visualização consolidada do uso diário, picos e ocorrências.</p>
+            </div>
+            <div class="card report-card">
+              <span>Relatório semanal</span>
+              <strong>Tendência de uso</strong>
+              <p>Comparação entre períodos e identificação de variações de consumo.</p>
+            </div>
+            <div class="card report-card">
+              <span>Relatório técnico</span>
+              <strong>Status operacional</strong>
+              <p>Condição do sistema, eventos registrados e apoio à manutenção.</p>
+            </div>
+          </div>
+
+          <div class="card panel">
+            <div class="panel-head">
+              <div>
+                <p class="mini-label">Prévia</p>
+                <h3>Resumo analítico gerado</h3>
+              </div>
+            </div>
+            <div id="reportPreview" class="report-preview"></div>
+          </div>
+        </section>
+
+        <section id="configuracoes" class="page">
+          <div class="section-head">
+            <div>
+              <span class="tag">Configurações</span>
+              <h2>Parâmetros do usuário</h2>
+            </div>
+          </div>
+
+          <div class="config-grid">
+            <div class="card panel">
+              <h3>Limite personalizado de consumo</h3>
+              <label class="input-group">
+                <span>Limite diário em litros</span>
+                <input id="limitInput" type="number" min="100" step="10" value="400" />
+              </label>
+              <button id="saveLimitBtn" class="btn btn-primary full">
+                Salvar limite
+              </button>
+            </div>
+
+            <div class="card panel">
+              <h3>Janela de observação</h3>
+              <label class="input-group">
+                <span>Início</span>
+                <input type="time" value="23:00" />
+              </label>
+              <label class="input-group">
+                <span>Fim</span>
+                <input type="time" value="05:00" />
+              </label>
+              <button class="btn btn-secondary full">Aplicar configuração</button>
+            </div>
+          </div>
+        </section>
+
+        <section id="admin" class="page">
+          <div class="section-head">
+            <div>
+              <span class="tag">Administração técnica</span>
+              <h2>Painel operacional</h2>
+            </div>
+          </div>
+
+          <div class="config-grid">
+            <div class="card panel">
+              <h3>Funções do Administrador/Técnico</h3>
+              <ul class="list">
+                <li>Verificar operação do dispositivo embarcado</li>
+                <li>Realizar calibração e ajustes técnicos</li>
+                <li>Monitorar consistência dos dados coletados</li>
+                <li>Acompanhar eventos e apoiar manutenção</li>
+              </ul>
+            </div>
+
+            <div class="card panel">
+              <h3>Estado técnico do sistema</h3>
+              <div class="tech-status">
+                <div class="mini-box">
+                  <label>Dispositivo local</label>
+                  <strong>Online</strong>
+                </div>
+                <div class="mini-box">
+                  <label>Servidor</label>
+                  <strong>Sincronizado</strong>
+                </div>
+                <div class="mini-box">
+                  <label>Calibração</label>
+                  <strong>Atualizada</strong>
+                </div>
+                <div class="mini-box">
+                  <label>Confiabilidade</label>
+                  <strong>Alta</strong>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section id="equipe" class="page">
+          <div class="section-head">
+            <div>
+              <span class="tag">Equipe de desenvolvimento</span>
+              <h2>Projeto Acadêmico - Engenharia de Software</h2>
+            </div>
+          </div>
+
+          <div class="team-grid">
+            <article class="card team-card">
+              <span>Integrante</span>
+              <strong>Fabricio Henrique Mesquita de Almeida</strong>
+              <small>RA 325211490</small>
+            </article>
+
+            <article class="card team-card">
+              <span>Integrante</span>
+              <strong>Kaique Alves Gomes</strong>
+              <small>RA 324117672</small>
+            </article>
+
+            <article class="card team-card">
+              <span>Integrante</span>
+              <strong>Eduardo de Melo Vasconcelos</strong>
+              <small>RA 324252973</small>
+            </article>
+
+            <article class="card team-card">
+              <span>Integrante</span>
+              <strong>Arthur Rodrigues dos Santos</strong>
+              <small>RA 324122075</small>
+            </article>
+
+            <article class="card team-card">
+              <span>Integrante</span>
+              <strong>Gabriel Vinícius Alves Pinheiro</strong>
+              <small>RA 324137609</small>
+            </article>
+
+            <article class="card team-card">
+              <span>Integrante</span>
+              <strong>Douglas José Romualdo</strong>
+              <small>RA 32423125</small>
+            </article>
+          </div>
+
+          <div class="card presentation-footer">
+            <h3>Resumo da proposta</h3>
+            <p>
+              Solução voltada ao monitoramento inteligente do consumo de água,
+              com análise em tempo real, detecção de anomalias, alertas e apoio
+              à gestão eficiente dos recursos hídricos.
+            </p>
+          </div>
+        </section>
+      </main>
+    </div>
+
+    <div id="toast" class="toast hidden"></div>
+
+    <script src="./script.js"></script>
+  </body>
+</html>
